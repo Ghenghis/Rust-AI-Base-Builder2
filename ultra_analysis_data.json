@@ -1,0 +1,1285 @@
+{
+  "metadata": {
+    "analysis_timestamp": "2025-09-18T21:36:09.436743",
+    "analyzer_version": "2.0.0",
+    "project_path": "C:\\Users\\Admin\\Downloads\\Rust\\Rust-Base-Builder"
+  },
+  "frontend_deep_dive": {
+    "component_inventory": {
+      "SmartAIAssistant": {
+        "file_metrics": {
+          "basic_metrics": {
+            "total_lines": 561,
+            "code_lines": 489,
+            "comment_lines": 22,
+            "blank_lines": 50,
+            "code_density": 87.16577540106952
+          },
+          "react_metrics": {
+            "jsx_elements": 17,
+            "react_hooks": 17,
+            "event_handlers": 30,
+            "state_variables": 16,
+            "effect_hooks": 2,
+            "callback_hooks": 0,
+            "memo_hooks": 0,
+            "optimization_ratio": 0.0
+          },
+          "typescript_metrics": {
+            "interface_definitions": 3,
+            "type_definitions": 0,
+            "generic_usage": 4,
+            "type_safety_score": 30.0
+          }
+        },
+        "websocket_integration": {
+          "message_patterns": {
+            "total_send_operations": 1,
+            "unique_message_types": [
+              "ai_command",
+              "comprehensive"
+            ],
+            "message_type_count": 2
+          },
+          "error_handling": {
+            "try_catch_blocks": 0,
+            "connection_checks": 0,
+            "ready_state_checks": 0,
+            "error_callbacks": 0
+          },
+          "message_handling": {
+            "onmessage_handlers": 1,
+            "message_parsing": 1,
+            "message_validation": 1
+          },
+          "reliability_assessment": {
+            "score": 40.0,
+            "factors_met": 2,
+            "total_factors": 5,
+            "grade": "F"
+          }
+        },
+        "react_patterns": {},
+        "typescript_usage": {},
+        "performance_patterns": {},
+        "accessibility_features": {},
+        "error_handling_strategy": {},
+        "testing_coverage": {},
+        "code_complexity": {},
+        "dependencies_analysis": {},
+        "ai_integration_depth": {},
+        "user_interaction_patterns": {},
+        "data_flow_patterns": {}
+      },
+      "SmartBaseLearning": {
+        "file_metrics": {
+          "basic_metrics": {
+            "total_lines": 545,
+            "code_lines": 468,
+            "comment_lines": 20,
+            "blank_lines": 57,
+            "code_density": 85.87155963302753
+          },
+          "react_metrics": {
+            "jsx_elements": 16,
+            "react_hooks": 16,
+            "event_handlers": 21,
+            "state_variables": 15,
+            "effect_hooks": 3,
+            "callback_hooks": 0,
+            "memo_hooks": 0,
+            "optimization_ratio": 0.0
+          },
+          "typescript_metrics": {
+            "interface_definitions": 4,
+            "type_definitions": 0,
+            "generic_usage": 7,
+            "type_safety_score": 40.0
+          }
+        },
+        "websocket_integration": {
+          "message_patterns": {
+            "total_send_operations": 1,
+            "unique_message_types": [
+              "ui_learning_command"
+            ],
+            "message_type_count": 1
+          },
+          "error_handling": {
+            "try_catch_blocks": 0,
+            "connection_checks": 0,
+            "ready_state_checks": 0,
+            "error_callbacks": 0
+          },
+          "message_handling": {
+            "onmessage_handlers": 1,
+            "message_parsing": 2,
+            "message_validation": 1
+          },
+          "reliability_assessment": {
+            "score": 40.0,
+            "factors_met": 2,
+            "total_factors": 5,
+            "grade": "F"
+          }
+        },
+        "react_patterns": {},
+        "typescript_usage": {},
+        "performance_patterns": {},
+        "accessibility_features": {},
+        "error_handling_strategy": {},
+        "testing_coverage": {},
+        "code_complexity": {},
+        "dependencies_analysis": {},
+        "ai_integration_depth": {},
+        "user_interaction_patterns": {},
+        "data_flow_patterns": {}
+      },
+      "MLToolsPanel": {
+        "file_metrics": {
+          "basic_metrics": {
+            "total_lines": 568,
+            "code_lines": 516,
+            "comment_lines": 6,
+            "blank_lines": 46,
+            "code_density": 90.84507042253522
+          },
+          "react_metrics": {
+            "jsx_elements": 2,
+            "react_hooks": 13,
+            "event_handlers": 30,
+            "state_variables": 15,
+            "effect_hooks": 2,
+            "callback_hooks": 0,
+            "memo_hooks": 0,
+            "optimization_ratio": 0.0
+          },
+          "typescript_metrics": {
+            "interface_definitions": 1,
+            "type_definitions": 0,
+            "generic_usage": 2,
+            "type_safety_score": 10.0
+          }
+        },
+        "websocket_integration": {
+          "message_patterns": {
+            "total_send_operations": 1,
+            "unique_message_types": [
+              "ml_command"
+            ],
+            "message_type_count": 1
+          },
+          "error_handling": {
+            "try_catch_blocks": 0,
+            "connection_checks": 0,
+            "ready_state_checks": 0,
+            "error_callbacks": 0
+          },
+          "message_handling": {
+            "onmessage_handlers": 1,
+            "message_parsing": 1,
+            "message_validation": 1
+          },
+          "reliability_assessment": {
+            "score": 40.0,
+            "factors_met": 2,
+            "total_factors": 5,
+            "grade": "F"
+          }
+        },
+        "react_patterns": {},
+        "typescript_usage": {},
+        "performance_patterns": {},
+        "accessibility_features": {},
+        "error_handling_strategy": {},
+        "testing_coverage": {},
+        "code_complexity": {},
+        "dependencies_analysis": {},
+        "ai_integration_depth": {},
+        "user_interaction_patterns": {},
+        "data_flow_patterns": {}
+      },
+      "ModelConverterPanel": {
+        "file_metrics": {
+          "basic_metrics": {
+            "total_lines": 469,
+            "code_lines": 422,
+            "comment_lines": 11,
+            "blank_lines": 43,
+            "code_density": 89.97867803837953
+          },
+          "react_metrics": {
+            "jsx_elements": 3,
+            "react_hooks": 10,
+            "event_handlers": 15,
+            "state_variables": 13,
+            "effect_hooks": 3,
+            "callback_hooks": 0,
+            "memo_hooks": 0,
+            "optimization_ratio": 0.0
+          },
+          "typescript_metrics": {
+            "interface_definitions": 3,
+            "type_definitions": 0,
+            "generic_usage": 1,
+            "type_safety_score": 30.0
+          }
+        },
+        "websocket_integration": {
+          "message_patterns": {
+            "total_send_operations": 2,
+            "unique_message_types": [
+              "listModels"
+            ],
+            "message_type_count": 1
+          },
+          "error_handling": {
+            "try_catch_blocks": 0,
+            "connection_checks": 3,
+            "ready_state_checks": 3,
+            "error_callbacks": 0
+          },
+          "message_handling": {
+            "onmessage_handlers": 1,
+            "message_parsing": 1,
+            "message_validation": 1
+          },
+          "reliability_assessment": {
+            "score": 80.0,
+            "factors_met": 4,
+            "total_factors": 5,
+            "grade": "B"
+          }
+        },
+        "react_patterns": {},
+        "typescript_usage": {},
+        "performance_patterns": {},
+        "accessibility_features": {},
+        "error_handling_strategy": {},
+        "testing_coverage": {},
+        "code_complexity": {},
+        "dependencies_analysis": {},
+        "ai_integration_depth": {},
+        "user_interaction_patterns": {},
+        "data_flow_patterns": {}
+      },
+      "ModelManagerPanel": {
+        "file_metrics": {
+          "basic_metrics": {
+            "total_lines": 320,
+            "code_lines": 283,
+            "comment_lines": 9,
+            "blank_lines": 34,
+            "code_density": 88.4375
+          },
+          "react_metrics": {
+            "jsx_elements": 2,
+            "react_hooks": 4,
+            "event_handlers": 8,
+            "state_variables": 5,
+            "effect_hooks": 1,
+            "callback_hooks": 0,
+            "memo_hooks": 0,
+            "optimization_ratio": 0.0
+          },
+          "typescript_metrics": {
+            "interface_definitions": 2,
+            "type_definitions": 0,
+            "generic_usage": 1,
+            "type_safety_score": 20.0
+          }
+        },
+        "websocket_integration": {
+          "message_patterns": {
+            "total_send_operations": 5,
+            "unique_message_types": [
+              "import_model",
+              "train_model",
+              "create_model",
+              "export_model",
+              "get_model_database"
+            ],
+            "message_type_count": 5
+          },
+          "error_handling": {
+            "try_catch_blocks": 1,
+            "connection_checks": 0,
+            "ready_state_checks": 0,
+            "error_callbacks": 0
+          },
+          "message_handling": {
+            "onmessage_handlers": 1,
+            "message_parsing": 1,
+            "message_validation": 1
+          },
+          "reliability_assessment": {
+            "score": 60.0,
+            "factors_met": 3,
+            "total_factors": 5,
+            "grade": "D"
+          }
+        },
+        "react_patterns": {},
+        "typescript_usage": {},
+        "performance_patterns": {},
+        "accessibility_features": {},
+        "error_handling_strategy": {},
+        "testing_coverage": {},
+        "code_complexity": {},
+        "dependencies_analysis": {},
+        "ai_integration_depth": {},
+        "user_interaction_patterns": {},
+        "data_flow_patterns": {}
+      },
+      "AIPanel": {
+        "file_metrics": {
+          "basic_metrics": {
+            "total_lines": 302,
+            "code_lines": 266,
+            "comment_lines": 1,
+            "blank_lines": 35,
+            "code_density": 88.0794701986755
+          },
+          "react_metrics": {
+            "jsx_elements": 2,
+            "react_hooks": 4,
+            "event_handlers": 3,
+            "state_variables": 4,
+            "effect_hooks": 1,
+            "callback_hooks": 0,
+            "memo_hooks": 0,
+            "optimization_ratio": 0.0
+          },
+          "typescript_metrics": {
+            "interface_definitions": 2,
+            "type_definitions": 0,
+            "generic_usage": 1,
+            "type_safety_score": 20.0
+          }
+        },
+        "websocket_integration": {
+          "message_patterns": {
+            "total_send_operations": 2,
+            "unique_message_types": [
+              "placement",
+              "design",
+              "improvement",
+              "request_base_design",
+              "analyze_base"
+            ],
+            "message_type_count": 5
+          },
+          "error_handling": {
+            "try_catch_blocks": 0,
+            "connection_checks": 0,
+            "ready_state_checks": 0,
+            "error_callbacks": 0
+          },
+          "message_handling": {
+            "onmessage_handlers": 1,
+            "message_parsing": 1,
+            "message_validation": 1
+          },
+          "reliability_assessment": {
+            "score": 40.0,
+            "factors_met": 2,
+            "total_factors": 5,
+            "grade": "F"
+          }
+        },
+        "react_patterns": {},
+        "typescript_usage": {},
+        "performance_patterns": {},
+        "accessibility_features": {},
+        "error_handling_strategy": {},
+        "testing_coverage": {},
+        "code_complexity": {},
+        "dependencies_analysis": {},
+        "ai_integration_depth": {},
+        "user_interaction_patterns": {},
+        "data_flow_patterns": {}
+      },
+      "AdvancedBaseLearningPanel": {
+        "file_metrics": {
+          "basic_metrics": {
+            "total_lines": 596,
+            "code_lines": 523,
+            "comment_lines": 14,
+            "blank_lines": 62,
+            "code_density": 87.75167785234899
+          },
+          "react_metrics": {
+            "jsx_elements": 5,
+            "react_hooks": 22,
+            "event_handlers": 24,
+            "state_variables": 23,
+            "effect_hooks": 3,
+            "callback_hooks": 0,
+            "memo_hooks": 0,
+            "optimization_ratio": 0.0
+          },
+          "typescript_metrics": {
+            "interface_definitions": 4,
+            "type_definitions": 0,
+            "generic_usage": 3,
+            "type_safety_score": 40.0
+          }
+        },
+        "websocket_integration": {
+          "message_patterns": {
+            "total_send_operations": 1,
+            "unique_message_types": [
+              "importKnowledge",
+              "getLearningReport",
+              "exportKnowledge",
+              "generateEnhancedBase",
+              "saveLearningModel",
+              "loadLearningModel"
+            ],
+            "message_type_count": 6
+          },
+          "error_handling": {
+            "try_catch_blocks": 1,
+            "connection_checks": 2,
+            "ready_state_checks": 2,
+            "error_callbacks": 0
+          },
+          "message_handling": {
+            "onmessage_handlers": 1,
+            "message_parsing": 1,
+            "message_validation": 1
+          },
+          "reliability_assessment": {
+            "score": 100.0,
+            "factors_met": 5,
+            "total_factors": 5,
+            "grade": "A"
+          }
+        },
+        "react_patterns": {},
+        "typescript_usage": {},
+        "performance_patterns": {},
+        "accessibility_features": {},
+        "error_handling_strategy": {},
+        "testing_coverage": {},
+        "code_complexity": {},
+        "dependencies_analysis": {},
+        "ai_integration_depth": {},
+        "user_interaction_patterns": {},
+        "data_flow_patterns": {}
+      },
+      "BaseLearningPanel": {
+        "file_metrics": {
+          "basic_metrics": {
+            "total_lines": 199,
+            "code_lines": 175,
+            "comment_lines": 8,
+            "blank_lines": 22,
+            "code_density": 87.93969849246231
+          },
+          "react_metrics": {
+            "jsx_elements": 3,
+            "react_hooks": 4,
+            "event_handlers": 6,
+            "state_variables": 4,
+            "effect_hooks": 0,
+            "callback_hooks": 0,
+            "memo_hooks": 0,
+            "optimization_ratio": 0.0
+          },
+          "typescript_metrics": {
+            "interface_definitions": 1,
+            "type_definitions": 0,
+            "generic_usage": 3,
+            "type_safety_score": 10.0
+          }
+        },
+        "websocket_integration": {
+          "message_patterns": {
+            "total_send_operations": 2,
+            "unique_message_types": [
+              "load_base_for_learning",
+              "deconstruct_base"
+            ],
+            "message_type_count": 2
+          },
+          "error_handling": {
+            "try_catch_blocks": 0,
+            "connection_checks": 0,
+            "ready_state_checks": 0,
+            "error_callbacks": 0
+          },
+          "message_handling": {
+            "onmessage_handlers": 0,
+            "message_parsing": 1,
+            "message_validation": 0
+          },
+          "reliability_assessment": {
+            "score": 20.0,
+            "factors_met": 1,
+            "total_factors": 5,
+            "grade": "F"
+          }
+        },
+        "react_patterns": {},
+        "typescript_usage": {},
+        "performance_patterns": {},
+        "accessibility_features": {},
+        "error_handling_strategy": {},
+        "testing_coverage": {},
+        "code_complexity": {},
+        "dependencies_analysis": {},
+        "ai_integration_depth": {},
+        "user_interaction_patterns": {},
+        "data_flow_patterns": {}
+      }
+    },
+    "websocket_communication_patterns": {},
+    "state_management_architecture": {
+      "Store": {}
+    },
+    "performance_characteristics": {},
+    "user_experience_metrics": {},
+    "accessibility_compliance": {},
+    "browser_compatibility": {},
+    "bundle_analysis": {},
+    "websocket_service": {}
+  },
+  "backend_architecture": {
+    "websocket_servers": {
+      "ai_aware_websocket_server": {
+        "handler_analysis": {
+          "total_handlers": 21,
+          "handler_names": [
+            "handle_frontend_messages",
+            "handle_message",
+            "handle_intelligent_base_design",
+            "handle_ai_structure_placement",
+            "handle_ai_base_analysis",
+            "handle_user_feedback",
+            "handle_learning_stats",
+            "handle_standard_message",
+            "handle_enhanced_learning",
+            "handle_smart_suggestions",
+            "handle_user_skills",
+            "handle_session_init",
+            "handle_base_loading",
+            "handle_base_deconstruction",
+            "handle_base_improvements",
+            "handle_spatial_analysis",
+            "handle_create_model",
+            "handle_train_model",
+            "handle_export_model",
+            "handle_import_model",
+            "handle_get_model_database"
+          ],
+          "message_mappings": {
+            "analyze_base": "handle_ai_base_analysis",
+            "get_base_improvements": "handle_base_improvements",
+            "train_model": "handle_train_model",
+            "export_model": "handle_export_model",
+            "get_learning_stats": "handle_learning_stats",
+            "ping": "handle_standard_message",
+            "request_base_design": "handle_intelligent_base_design",
+            "place_structure": "handle_ai_structure_placement",
+            "predict_raid_outcome": "handle_ai_raid_prediction",
+            "get_ai_recommendations": "handle_ai_recommendations",
+            "provide_feedback": "handle_user_feedback",
+            "user_action": "handle_enhanced_learning",
+            "get_smart_suggestion": "handle_smart_suggestion",
+            "get_user_skills": "handle_user_skills",
+            "init_session": "handle_session_init",
+            "load_base_for_learning": "handle_base_loading",
+            "deconstruct_base": "handle_base_deconstruction",
+            "spatial_analysis": "handle_spatial_analysis",
+            "create_model": "handle_create_model",
+            "import_model": "handle_import_model",
+            "get_model_database": "handle_get_model_database",
+            "ui_learning_command": "handle_ui_learning_command",
+            "learn_ui_interaction": "handle_learn_ui_interaction",
+            "web_research": "handle_web_research"
+          },
+          "coverage_score": 138.0952380952381
+        },
+        "error_handling": {
+          "exception_handlers": 13,
+          "logging_statements": 39,
+          "error_responses": 14
+        },
+        "performance_patterns": {
+          "async_operations": 94,
+          "connection_management": 16,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 0,
+          "authentication": 124,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "complete_websocket_server": {
+        "handler_analysis": {
+          "total_handlers": 1,
+          "handler_names": [
+            "handle_message"
+          ],
+          "message_mappings": {},
+          "coverage_score": 0.0
+        },
+        "error_handling": {
+          "exception_handlers": 17,
+          "logging_statements": 41,
+          "error_responses": 29
+        },
+        "performance_patterns": {
+          "async_operations": 58,
+          "connection_management": 17,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 23,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "debug_websocket_server": {
+        "handler_analysis": {
+          "total_handlers": 1,
+          "handler_names": [
+            "handle_message"
+          ],
+          "message_mappings": {},
+          "coverage_score": 0.0
+        },
+        "error_handling": {
+          "exception_handlers": 8,
+          "logging_statements": 57,
+          "error_responses": 4
+        },
+        "performance_patterns": {
+          "async_operations": 24,
+          "connection_management": 19,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 1,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "diagnose_websocket_issue": {
+        "handler_analysis": {
+          "total_handlers": 0,
+          "handler_names": [],
+          "message_mappings": {},
+          "coverage_score": 0.0
+        },
+        "error_handling": {
+          "exception_handlers": 3,
+          "logging_statements": 0,
+          "error_responses": 0
+        },
+        "performance_patterns": {
+          "async_operations": 1,
+          "connection_management": 0,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 15,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "diagnose_websocket_issues": {
+        "handler_analysis": {
+          "total_handlers": 0,
+          "handler_names": [],
+          "message_mappings": {},
+          "coverage_score": 0.0
+        },
+        "error_handling": {
+          "exception_handlers": 6,
+          "logging_statements": 0,
+          "error_responses": 0
+        },
+        "performance_patterns": {
+          "async_operations": 13,
+          "connection_management": 0,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 30,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "enhanced_websocket_server": {
+        "handler_analysis": {
+          "total_handlers": 5,
+          "handler_names": [
+            "handle_message",
+            "handle_defense_score",
+            "handle_optimize_placement",
+            "handle_raid_prediction",
+            "handle_ping"
+          ],
+          "message_mappings": {
+            "ping": "handle_ping",
+            "place_structure": "handle_place_structure",
+            "get_defense_score": "handle_defense_score",
+            "get_recommendations": "handle_recommendations",
+            "optimize_placement": "handle_optimize_placement",
+            "predict_raid": "handle_raid_prediction",
+            "recommend_material": "handle_material_recommendation",
+            "analyze_base": "handle_base_analysis"
+          },
+          "coverage_score": 160.0
+        },
+        "error_handling": {
+          "exception_handlers": 7,
+          "logging_statements": 25,
+          "error_responses": 4
+        },
+        "performance_patterns": {
+          "async_operations": 33,
+          "connection_management": 10,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 1,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "enhanced_websocket_server_real_ml": {
+        "handler_analysis": {
+          "total_handlers": 8,
+          "handler_names": [
+            "handle_message",
+            "handle_ping",
+            "handle_pattern_prediction",
+            "handle_defense_prediction",
+            "handle_action_prediction",
+            "handle_ml_stats",
+            "handle_base_analysis",
+            "handle_placement_optimization"
+          ],
+          "message_mappings": {
+            "ping": "handle_ping",
+            "predict_pattern": "handle_pattern_prediction",
+            "predict_defense_score": "handle_defense_prediction",
+            "predict_action": "handle_action_prediction",
+            "get_ml_stats": "handle_ml_stats",
+            "analyze_base": "handle_base_analysis",
+            "optimize_placement": "handle_placement_optimization"
+          },
+          "coverage_score": 87.5
+        },
+        "error_handling": {
+          "exception_handlers": 8,
+          "logging_statements": 27,
+          "error_responses": 0
+        },
+        "performance_patterns": {
+          "async_operations": 35,
+          "connection_management": 12,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 1,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "fixed_websocket_server": {
+        "handler_analysis": {
+          "total_handlers": 10,
+          "handler_names": [
+            "handle_message",
+            "handle_ping",
+            "handle_analyze_defense",
+            "handle_place_structure",
+            "handle_build_base",
+            "handle_optimize_placement",
+            "handle_recommend_material",
+            "handle_clear_base",
+            "handle_get_base_learning",
+            "handle_analyze_all_bases"
+          ],
+          "message_mappings": {
+            "ping": "handle_ping",
+            "analyzeDefense": "handle_analyze_defense",
+            "placeStructure": "handle_place_structure",
+            "buildBase": "handle_build_base",
+            "optimizePlacement": "handle_optimize_placement",
+            "recommendMaterial": "handle_recommend_material",
+            "clearBase": "handle_clear_base",
+            "getBaseLearning": "handle_get_base_learning",
+            "analyzeAllBases": "handle_analyze_all_bases"
+          },
+          "coverage_score": 90.0
+        },
+        "error_handling": {
+          "exception_handlers": 6,
+          "logging_statements": 30,
+          "error_responses": 4
+        },
+        "performance_patterns": {
+          "async_operations": 34,
+          "connection_management": 10,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 9,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "production_websocket_server": {
+        "handler_analysis": {
+          "total_handlers": 1,
+          "handler_names": [
+            "handle_client"
+          ],
+          "message_mappings": {},
+          "coverage_score": 0.0
+        },
+        "error_handling": {
+          "exception_handlers": 7,
+          "logging_statements": 21,
+          "error_responses": 0
+        },
+        "performance_patterns": {
+          "async_operations": 9,
+          "connection_management": 4,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 0,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "real_learning_websocket_server": {
+        "handler_analysis": {
+          "total_handlers": 17,
+          "handler_names": [
+            "handle_message",
+            "handle_learning_status",
+            "handle_base_analysis",
+            "handle_recommendations",
+            "handle_ai_command",
+            "handle_ml_command",
+            "handle_learning_command",
+            "handle_get_model_database",
+            "handle_create_model",
+            "handle_train_model",
+            "handle_export_model_alt",
+            "handle_import_model",
+            "handle_load_base_for_learning",
+            "handle_deconstruct_base",
+            "handle_analyze_base_command",
+            "handle_request_base_design",
+            "handle_get_learning_report"
+          ],
+          "message_mappings": {
+            "get_learning_status": "handle_learning_status",
+            "get_base_analysis": "handle_base_analysis",
+            "get_recommendations": "handle_recommendations",
+            "ai_command": "handle_ai_command",
+            "ml_command": "handle_ml_command",
+            "ui_learning_command": "handle_learning_command",
+            "convertModel": "handle_convert_model",
+            "exportModel": "handle_export_model",
+            "get_model_database": "handle_get_model_database",
+            "create_model": "handle_create_model",
+            "train_model": "handle_train_model"
+          },
+          "coverage_score": 64.70588235294117
+        },
+        "error_handling": {
+          "exception_handlers": 7,
+          "logging_statements": 29,
+          "error_responses": 2
+        },
+        "performance_patterns": {
+          "async_operations": 46,
+          "connection_management": 17,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 2,
+          "authentication": 6,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "simple_websocket_server": {
+        "handler_analysis": {
+          "total_handlers": 6,
+          "handler_names": [
+            "handle_message",
+            "handle_ping",
+            "handle_place_structure",
+            "handle_defense_score",
+            "handle_recommendations",
+            "handle_optimize_placement"
+          ],
+          "message_mappings": {},
+          "coverage_score": 0.0
+        },
+        "error_handling": {
+          "exception_handlers": 1,
+          "logging_statements": 7,
+          "error_responses": 4
+        },
+        "performance_patterns": {
+          "async_operations": 30,
+          "connection_management": 18,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 0,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "simple_working_websocket_server": {
+        "handler_analysis": {
+          "total_handlers": 7,
+          "handler_names": [
+            "handle_message",
+            "handle_ai_command",
+            "handle_ml_command",
+            "handle_learning_command",
+            "handle_list_models",
+            "handle_convert_model",
+            "handle_export_model"
+          ],
+          "message_mappings": {},
+          "coverage_score": 0.0
+        },
+        "error_handling": {
+          "exception_handlers": 5,
+          "logging_statements": 18,
+          "error_responses": 9
+        },
+        "performance_patterns": {
+          "async_operations": 33,
+          "connection_management": 12,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 2,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "test_ai_websocket": {
+        "handler_analysis": {
+          "total_handlers": 0,
+          "handler_names": [],
+          "message_mappings": {},
+          "coverage_score": 0.0
+        },
+        "error_handling": {
+          "exception_handlers": 3,
+          "logging_statements": 23,
+          "error_responses": 0
+        },
+        "performance_patterns": {
+          "async_operations": 12,
+          "connection_management": 0,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 5,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "test_websocket_connection": {
+        "handler_analysis": {
+          "total_handlers": 0,
+          "handler_names": [],
+          "message_mappings": {},
+          "coverage_score": 0.0
+        },
+        "error_handling": {
+          "exception_handlers": 2,
+          "logging_statements": 0,
+          "error_responses": 1
+        },
+        "performance_patterns": {
+          "async_operations": 7,
+          "connection_management": 0,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 2,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      },
+      "test_websocket_server": {
+        "handler_analysis": {
+          "total_handlers": 1,
+          "handler_names": [
+            "handle_message"
+          ],
+          "message_mappings": {},
+          "coverage_score": 0.0
+        },
+        "error_handling": {
+          "exception_handlers": 3,
+          "logging_statements": 15,
+          "error_responses": 0
+        },
+        "performance_patterns": {
+          "async_operations": 11,
+          "connection_management": 12,
+          "message_queuing": 0
+        },
+        "security_patterns": {
+          "input_validation": 2,
+          "authentication": 0,
+          "rate_limiting": 0
+        },
+        "code_quality_score": 75,
+        "scalability_indicators": {}
+      }
+    },
+    "ai_modules": {
+      "advanced_ai_analyzer": {},
+      "ai_aware_websocket_server": {},
+      "ai_base_builder_integration": {},
+      "ai_base_learning_system": {},
+      "ai_learning_system": {},
+      "automated_code_quality_repair": {},
+      "automated_production_repair": {},
+      "complete_ai_handler_system": {},
+      "COMPLETE_AI_SOLUTION": {},
+      "comprehensive_ai_diagnosis_and_fix": {},
+      "focused_ai_handler_analysis": {},
+      "FOCUSED_AI_SERVER": {},
+      "high_performance_base_ai": {},
+      "main": {},
+      "production_ready_ai_server": {},
+      "safe_code_repair": {},
+      "setup_ai_base_builder": {},
+      "test-repair": {},
+      "test_ai_websocket": {},
+      "test_high_performance_base_ai": {},
+      "test_interactive_ai_system": {},
+      "train_master_ai_builder": {},
+      "train_ml_models": {},
+      "train_real_models": {},
+      "train_real_models_simple": {},
+      "ultra_detailed_ai_analyzer": {},
+      "working_ai_builder": {},
+      "enhanced_ml_system": {},
+      "enhanced_websocket_server_real_ml": {},
+      "ml_api_server": {},
+      "ml_framework": {},
+      "test_real_ml_integration": {}
+    },
+    "ml_systems": {
+      "ai_base_learning_system": {},
+      "ai_learning_system": {},
+      "enhanced_base_learning_system": {},
+      "real_learning_websocket_server": {},
+      "spatial_learning_system": {},
+      "test_extreme_learning": {},
+      "test_intensive_learning": {},
+      "test_learning_system": {},
+      "ui_learning_model": {}
+    },
+    "data_persistence": {},
+    "api_architecture": {},
+    "scalability_assessment": {},
+    "resource_utilization": {},
+    "dependency_analysis": {}
+  },
+  "integration_matrix": {
+    "message_flow_analysis": {
+      "frontend_messages": [
+        "import_model",
+        "ai_command",
+        "create_model",
+        "exportKnowledge",
+        "export_model",
+        "improvement",
+        "generateEnhancedBase",
+        "loadLearningModel",
+        "get_model_database",
+        "importKnowledge",
+        "getLearningReport",
+        "train_model",
+        "listModels",
+        "design",
+        "saveLearningModel",
+        "ui_learning_command",
+        "load_base_for_learning",
+        "comprehensive",
+        "ml_command",
+        "placement",
+        "deconstruct_base",
+        "request_base_design",
+        "analyze_base"
+      ],
+      "backend_handlers": [
+        "get_learning_stats",
+        "user_action",
+        "import_model",
+        "get_base_analysis",
+        "predict_pattern",
+        "ai_command",
+        "create_model",
+        "export_model",
+        "get_ai_recommendations",
+        "optimize_placement",
+        "getBaseLearning",
+        "get_model_database",
+        "get_ml_stats",
+        "buildBase",
+        "get_user_skills",
+        "spatial_analysis",
+        "analyzeAllBases",
+        "train_model",
+        "get_recommendations",
+        "predict_defense_score",
+        "init_session",
+        "web_research",
+        "recommend_material",
+        "ui_learning_command",
+        "get_defense_score",
+        "predict_action",
+        "analyzeDefense",
+        "provide_feedback",
+        "load_base_for_learning",
+        "clearBase",
+        "get_base_improvements",
+        "request_base_design",
+        "get_smart_suggestion",
+        "ml_command",
+        "recommendMaterial",
+        "optimizePlacement",
+        "deconstruct_base",
+        "predict_raid_outcome",
+        "get_learning_status",
+        "placeStructure",
+        "exportModel",
+        "predict_raid",
+        "ping",
+        "place_structure",
+        "convertModel",
+        "learn_ui_interaction",
+        "analyze_base"
+      ],
+      "matched_pairs": [
+        "ui_learning_command",
+        "import_model",
+        "ml_command",
+        "ai_command",
+        "train_model",
+        "create_model",
+        "export_model",
+        "deconstruct_base",
+        "load_base_for_learning",
+        "request_base_design",
+        "analyze_base",
+        "get_model_database"
+      ],
+      "unhandled_messages": [
+        "importKnowledge",
+        "placement",
+        "getLearningReport",
+        "listModels",
+        "design",
+        "exportKnowledge",
+        "improvement",
+        "generateEnhancedBase",
+        "saveLearningModel",
+        "loadLearningModel",
+        "comprehensive"
+      ],
+      "unused_handlers": [
+        "get_learning_stats",
+        "user_action",
+        "get_base_analysis",
+        "predict_pattern",
+        "get_ai_recommendations",
+        "optimize_placement",
+        "getBaseLearning",
+        "buildBase",
+        "get_user_skills",
+        "spatial_analysis",
+        "analyzeAllBases",
+        "get_recommendations",
+        "predict_defense_score",
+        "ping",
+        "init_session",
+        "web_research",
+        "recommend_material",
+        "get_defense_score",
+        "predict_action",
+        "analyzeDefense",
+        "provide_feedback",
+        "clearBase",
+        "get_base_improvements",
+        "get_smart_suggestion",
+        "recommendMaterial",
+        "optimizePlacement",
+        "get_learning_status",
+        "predict_raid_outcome",
+        "placeStructure",
+        "exportModel",
+        "predict_raid",
+        "get_ml_stats",
+        "place_structure",
+        "convertModel",
+        "learn_ui_interaction"
+      ],
+      "integration_coverage": 52.17391304347826
+    },
+    "communication_patterns": {},
+    "data_serialization": {},
+    "error_propagation": {},
+    "performance_bottlenecks": {}
+  },
+  "performance_profiling": {},
+  "security_audit": {},
+  "code_quality_metrics": {},
+  "ai_capability_assessment": {},
+  "deployment_readiness": {},
+  "critical_issues": [],
+  "optimization_roadmap": [],
+  "executive_insights": {}
+}

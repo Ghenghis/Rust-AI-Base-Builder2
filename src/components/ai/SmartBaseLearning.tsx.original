@@ -1,0 +1,545 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../Store';
+import './smart-panels.css';
+
+interface SmartBaseLearningProps {
+  websocketConnection?: WebSocket;
+}
+
+interface DragState {
+  isDragging: boolean;
+  startX: number;
+  startY: number;
+}
+
+interface BaseResult {
+  name?: string;
+  guidelines_compliance?: {
+    overall_score: number;
+  };
+  base_analysis?: {
+    total_structures: number;
+  };
+}
+
+interface ResearchResult {
+  source: string;
+  relevance_score: number;
+  content?: string;
+}
+
+// Custom hook for drag and drop
+const useDragAndDrop = (isLocked: boolean, isMinimized: boolean) => {
+  const [position, setPosition] = useState({ x: window.innerWidth - 660, y: 80 });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragRef = useRef<DragState>({
+    isDragging: false,
+    startX: 0,
+    startY: 0
+  });
+  
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (isLocked || isMinimized) return;
+    
+    setIsDragging(true);
+    dragRef.current = {
+      isDragging: true,
+      startX: e.clientX - position.x,
+      startY: e.clientY - position.y
+    };
+  };
+  
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (dragRef.current.isDragging && !isLocked) {
+        setPosition({
+          x: e.clientX - dragRef.current.startX,
+          y: e.clientY - dragRef.current.startY
+        });
+      }
+    };
+    
+    const handleMouseUp = () => {
+      dragRef.current.isDragging = false;
+      setIsDragging(false);
+    };
+    
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+    
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isLocked]);
+  
+  return { position, isDragging, handleMouseDown };
+};
+
+// Custom hook for WebSocket management
+const useWebSocketLearning = (
+  websocketConnection: WebSocket | undefined,
+  onLearningComplete: (result: any) => void,
+  onResearchComplete: (results: any[]) => void,
+  onKnowledgeUpdate: (guidelines: any[], patterns: any[]) => void,
+  onInsightsUpdate: (insights: any[]) => void
+) => {
+  useEffect(() => {
+    if (!websocketConnection) return;
+    
+    const handleMessage = (event: MessageEvent) => {
+      try {
+        const data = JSON.parse(event.data);
+        
+        const handlers: { [key: string]: () => void } = {
+          'base_learning_complete': () => {
+            if (data.learning_result?.success) {
+              onLearningComplete(data.learning_result);
+            }
+          },
+          'research_results': () => onResearchComplete(data.results || []),
+          'knowledge_base_update': () => onKnowledgeUpdate(data.guidelines || [], data.patterns || []),
+          'learning_insights': () => onInsightsUpdate(data.insights || [])
+        };
+        
+        const handler = handlers[data.type];
+        if (handler) handler();
+      } catch (error) {
+        console.error('WebSocket message error:', error);
+      }
+    };
+    
+    websocketConnection.addEventListener('message', handleMessage);
+    return () => websocketConnection.removeEventListener('message', handleMessage);
+  }, [websocketConnection, onLearningComplete, onResearchComplete, onKnowledgeUpdate, onInsightsUpdate]);
+};
+
+// Component for base learning section
+const BaseLearningSection: React.FC<{
+  fileInputRef: React.RefObject<HTMLInputElement>;
+  canvasModels: any[];
+  onFileClick: () => void;
+  onAnalyze: () => void;
+  onFileChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}> = ({ fileInputRef, canvasModels, onFileClick, onAnalyze, onFileChange }) => (
+  <div className="smart-section">
+    <div className="smart-section-header">📚 Base Learning</div>
+    <div className="smart-section-content">
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".json"
+        onChange={onFileChange}
+        style={{ display: 'none' }}
+      />
+      <button 
+        className="smart-button primary"
+        onClick={onFileClick}
+      >
+        📁 Load Base JSON
+      </button>
+      <button 
+        className="smart-button success"
+        onClick={onAnalyze}
+        disabled={canvasModels.length === 0}
+      >
+        🔍 Analyze Current
+      </button>
+    </div>
+  </div>
+);
+
+// Component for learning progress
+const LearningProgress: React.FC<{ progress: number }> = ({ progress }) => (
+  <div className="smart-section">
+    <div className="smart-section-header">🧠 Learning Progress</div>
+    <div className="smart-section-content">
+      <div style={{ fontSize: '7px', marginBottom: '2px' }}>
+        Learning: {progress.toFixed(0)}%
+      </div>
+      <div className="smart-progress">
+        <div 
+          className="smart-progress-fill" 
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+    </div>
+  </div>
+);
+
+// Component for learned bases list
+const LearnedBasesList: React.FC<{ bases: BaseResult[] }> = ({ bases }) => (
+  <div className="smart-section">
+    <div className="smart-section-header">📋 Learned Bases ({bases.length})</div>
+    <div className="smart-list">
+      {bases.slice(0, 3).map((base, index) => (
+        <BaseListItem key={index} base={base} index={index} />
+      ))}
+    </div>
+  </div>
+);
+
+// Component for individual base list item
+const BaseListItem: React.FC<{ base: BaseResult; index: number }> = ({ base, index }) => {
+  const score = base.guidelines_compliance?.overall_score;
+  const scoreText = score ? (score * 100).toFixed(0) + '%' : 'N/A';
+  const structures = base.base_analysis?.total_structures || 0;
+  
+  return (
+    <div className="smart-list-item">
+      <div className="smart-list-item-header">
+        <span className="smart-list-item-title">{base.name || `Base ${index + 1}`}</span>
+        <span className="smart-list-item-meta">{scoreText}</span>
+      </div>
+      <div className="smart-list-item-content">
+        Structures: {structures}
+      </div>
+      <div className="smart-list-item-actions">
+        <button className="smart-list-item-btn">Analyze</button>
+        <button className="smart-list-item-btn">Apply</button>
+      </div>
+    </div>
+  );
+};
+
+// Component for web research section
+const WebResearchSection: React.FC<{
+  query: string;
+  isResearching: boolean;
+  onQueryChange: (value: string) => void;
+  onResearch: () => void;
+}> = ({ query, isResearching, onQueryChange, onResearch }) => (
+  <div className="smart-section">
+    <div className="smart-section-header">🔍 Web Research</div>
+    <div className="smart-section-content">
+      <input
+        className="smart-input"
+        type="text"
+        placeholder="Research topic..."
+        value={query}
+        onChange={(e) => onQueryChange(e.target.value)}
+        onKeyPress={(e) => e.key === 'Enter' && onResearch()}
+      />
+      <button 
+        className="smart-button primary"
+        onClick={onResearch}
+        disabled={isResearching || !query.trim()}
+      >
+        {isResearching ? '🔄 Researching...' : '🔍 Research'}
+      </button>
+    </div>
+  </div>
+);
+
+// Component for copy/paste learning
+const CopyPasteLearning: React.FC<{
+  knowledge: string;
+  onKnowledgeChange: (value: string) => void;
+  onLearn: () => void;
+}> = ({ knowledge, onKnowledgeChange, onLearn }) => (
+  <div className="smart-section">
+    <div className="smart-section-header">📝 Copy/Paste Learning</div>
+    <div className="smart-section-content">
+      <textarea
+        className="smart-input"
+        style={{ height: '60px', resize: 'vertical' }}
+        placeholder="Paste base building knowledge..."
+        value={knowledge}
+        onChange={(e) => onKnowledgeChange(e.target.value)}
+      />
+      <button 
+        className="smart-button success"
+        onClick={onLearn}
+        disabled={!knowledge.trim()}
+      >
+        📚 Learn from Text
+      </button>
+    </div>
+  </div>
+);
+
+// Component for research results list
+const ResearchResultsList: React.FC<{ results: ResearchResult[] }> = ({ results }) => (
+  <div className="smart-list">
+    {results.map((result, index) => (
+      <div key={index} className="smart-list-item">
+        <div className="smart-list-item-header">
+          <span className="smart-list-item-title">{result.source}</span>
+          <span className="smart-list-item-meta">
+            {(result.relevance_score * 100).toFixed(0)}%
+          </span>
+        </div>
+        <div className="smart-list-item-content">
+          {result.content?.substring(0, 100)}...
+        </div>
+        <div className="smart-list-item-actions">
+          <button className="smart-list-item-btn">Apply</button>
+          <button className="smart-list-item-btn">Save</button>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+// Main component
+export const SmartBaseLearning: React.FC<SmartBaseLearningProps> = ({ websocketConnection }) => {
+  const [size] = useState({ width: 200, height: 380 });
+  const [isMinimized, setIsMinimized] = useState(false);
+  const [isLocked, setIsLocked] = useState(false);
+  const [activeTab, setActiveTab] = useState('learn');
+  
+  // Learning State
+  const [loadedBases, setLoadedBases] = useState<BaseResult[]>([]);
+  const [learningProgress, setLearningProgress] = useState(0);
+  const [isLearning, setIsLearning] = useState(false);
+  const [researchQuery, setResearchQuery] = useState('');
+  const [researchResults, setResearchResults] = useState<ResearchResult[]>([]);
+  const [isResearching, setIsResearching] = useState(false);
+  const [copyPasteKnowledge, setCopyPasteKnowledge] = useState<string>('');
+  
+  // Knowledge Base
+  const [rustGuidelines, setRustGuidelines] = useState<any[]>([]);
+  const [basePatterns, setBasePatterns] = useState<any[]>([]);
+  const [learningInsights, setLearningInsights] = useState<any[]>([]);
+  
+  const panelRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const canvasModels = useSelector((state: RootState) => state.canvasModelsArray.canvas_models_array);
+  
+  // Custom hooks
+  const { position, isDragging, handleMouseDown } = useDragAndDrop(isLocked, isMinimized);
+  
+  // WebSocket callbacks
+  const handleLearningComplete = (result: any) => {
+    setIsLearning(false);
+    setLearningProgress(100);
+    setLoadedBases(prev => [...prev, result]);
+  };
+  
+  const handleResearchComplete = (results: ResearchResult[]) => {
+    setIsResearching(false);
+    setResearchResults(results);
+  };
+  
+  const handleKnowledgeUpdate = (guidelines: any[], patterns: any[]) => {
+    setRustGuidelines(guidelines);
+    setBasePatterns(patterns);
+  };
+  
+  const handleInsightsUpdate = (insights: any[]) => {
+    setLearningInsights(insights);
+  };
+  
+  useWebSocketLearning(
+    websocketConnection,
+    handleLearningComplete,
+    handleResearchComplete,
+    handleKnowledgeUpdate,
+    handleInsightsUpdate
+  );
+  
+  // Command sender
+  const sendLearningCommand = (command: string, data: any = {}) => {
+    if (!websocketConnection) return;
+    
+    websocketConnection.send(JSON.stringify({
+      type: 'ui_learning_command',
+      command,
+      data,
+      timestamp: Date.now()
+    }));
+  };
+  
+  // Initialize knowledge base
+  useEffect(() => {
+    if (websocketConnection) {
+      sendLearningCommand('load_knowledge_base');
+    }
+  }, [websocketConnection]);
+  
+  // Learning Functions
+  const startLearningAnimation = () => {
+    setIsLearning(true);
+    setLearningProgress(0);
+    
+    const progressInterval = setInterval(() => {
+      setLearningProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(progressInterval);
+          setIsLearning(false);
+          return 100;
+        }
+        return prev + 10;
+      });
+    }, 200);
+  };
+  
+  const learnFromBase = (baseData: any) => {
+    startLearningAnimation();
+    sendLearningCommand('learn_base_pattern', {
+      base_data: baseData,
+      include_ui_learning: true
+    });
+  };
+  
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const baseData = JSON.parse(e.target?.result as string);
+        learnFromBase(baseData);
+      } catch (error) {
+        console.error('Failed to parse base file:', error);
+      }
+    };
+    reader.readAsText(file);
+  };
+  
+  const analyzeCurrentBase = () => {
+    if (canvasModels.length === 0) return;
+    
+    const baseData = {
+      name: 'Current Base',
+      structures: canvasModels,
+      metadata: { 
+        analyzed_at: new Date().toISOString(),
+        source: 'current_build'
+      }
+    };
+    
+    learnFromBase(baseData);
+  };
+  
+  const researchTopic = () => {
+    if (!researchQuery.trim()) return;
+    
+    setIsResearching(true);
+    sendLearningCommand('web_research', {
+      query: researchQuery,
+      context: 'rust_base_building'
+    });
+  };
+  
+  const copyPasteLearn = () => {
+    if (!copyPasteKnowledge.trim()) return;
+    
+    sendLearningCommand('learn_from_text', {
+      content: copyPasteKnowledge,
+      source: 'user_paste',
+      context: 'base_building_knowledge'
+    });
+    
+    setCopyPasteKnowledge('');
+  };
+  
+  // Tab content rendering
+  const renderTabContent = () => {
+    const tabs: { [key: string]: JSX.Element } = {
+      'learn': (
+        <div className="smart-tab-content">
+          <BaseLearningSection
+            fileInputRef={fileInputRef}
+            canvasModels={canvasModels}
+            onFileClick={() => fileInputRef.current?.click()}
+            onAnalyze={analyzeCurrentBase}
+            onFileChange={handleFileUpload}
+          />
+          {isLearning && <LearningProgress progress={learningProgress} />}
+          <LearnedBasesList bases={loadedBases} />
+        </div>
+      ),
+      'research': (
+        <div className="smart-tab-content">
+          <WebResearchSection
+            query={researchQuery}
+            isResearching={isResearching}
+            onQueryChange={setResearchQuery}
+            onResearch={researchTopic}
+          />
+          <CopyPasteLearning
+            knowledge={copyPasteKnowledge}
+            onKnowledgeChange={setCopyPasteKnowledge}
+            onLearn={copyPasteLearn}
+          />
+          <ResearchResultsList results={researchResults} />
+        </div>
+      )
+    };
+    
+    return tabs[activeTab] || null;
+  };
+  
+  // Minimized view
+  if (isMinimized) {
+    return (
+      <div 
+        className="smart-panel minimized"
+        style={{ 
+          left: position.x, 
+          top: position.y,
+          width: size.width
+        }}
+      >
+        <div className="smart-panel-header" onMouseDown={handleMouseDown}>
+          <div className="smart-panel-title">
+            <span className="smart-panel-icon">📚</span>
+            Base Learning
+          </div>
+          <div className="smart-panel-controls">
+            <button className="smart-btn" onClick={() => setIsMinimized(false)}>□</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  
+  // Full panel view
+  return (
+    <div 
+      ref={panelRef}
+      className={`smart-panel ${isLocked ? 'locked' : ''} ${isDragging ? 'dragging' : ''}`}
+      style={{ 
+        left: position.x, 
+        top: position.y,
+        width: size.width,
+        height: size.height
+      }}
+    >
+      <div className="smart-panel-header" onMouseDown={handleMouseDown}>
+        <div className="smart-panel-title">
+          <span className="smart-panel-icon">📚</span>
+          Base Learning
+        </div>
+        <div className="smart-panel-controls">
+          <button 
+            className={`smart-btn lock-btn ${isLocked ? 'locked' : ''}`}
+            onClick={() => setIsLocked(!isLocked)}
+          >
+            {isLocked ? '🔒' : '🔓'}
+          </button>
+          <button className="smart-btn" onClick={() => setIsMinimized(true)}>−</button>
+        </div>
+      </div>
+      
+      <div className="smart-tabs">
+        {['learn', 'research'].map(tab => (
+          <div 
+            key={tab}
+            className={`smart-tab ${activeTab === tab ? 'active' : ''}`}
+            onClick={() => setActiveTab(tab)}
+          >
+            {tab.charAt(0).toUpperCase() + tab.slice(1)}
+          </div>
+        ))}
+      </div>
+      
+      <div className="smart-panel-content">
+        {renderTabContent()}
+      </div>
+    </div>
+  );
+};

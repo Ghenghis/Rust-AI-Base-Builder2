@@ -1,0 +1,14 @@
+_CLEANUP_ARCHIVE/
+__pycache__/
+*.pyc
+node_modules/
+.git/
+.vscode/
+.idea/
+*.log
+*.db
+.env.local
+.coverage
+.pytest_cache/
+rust_ai_env/
+venv/

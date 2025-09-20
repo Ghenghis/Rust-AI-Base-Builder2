@@ -1,0 +1,179 @@
+# High-Performance Multi-Stage Dockerfile for Rust Base Builder
+# Optimized for speed, caching, and minimal image size
+
+# ============================================================================
+# Stage 1: Base Dependencies (Cached Layer)
+# ============================================================================
+FROM node:18-alpine AS node-base
+RUN apk add --no-cache \
+    git \
+    curl \
+    python3 \
+    make \
+    g++ \
+    && npm config set fund false \
+    && npm config set audit false \
+    && npm config set progress false
+
+# ============================================================================
+# Stage 2: Node Dependencies (Heavily Cached)
+# ============================================================================
+FROM node-base AS node-deps
+WORKDIR /app
+
+# Copy package files first for maximum cache efficiency
+COPY package*.json ./
+COPY yarn.lock* ./
+
+# Install with aggressive caching
+RUN --mount=type=cache,target=/root/.npm \
+    --mount=type=cache,target=/app/node_modules/.cache \
+    npm ci --prefer-offline --no-audit --progress=false --silent
+
+# ============================================================================
+# Stage 3: Frontend Build (Optimized)
+# ============================================================================
+FROM node-deps AS frontend-build
+WORKDIR /app
+
+# Copy source files
+COPY . .
+
+# Pre-warm Vite cache with build cache mount
+RUN --mount=type=cache,target=/app/node_modules/.vite \
+    --mount=type=cache,target=/app/dist \
+    timeout 30s npm run dev -- --host 0.0.0.0 || true
+
+# ============================================================================
+# Stage 4: Python ML Base (TensorFlow Optimized)
+# ============================================================================
+FROM tensorflow/tensorflow:2.15.0-py3 AS python-ml-base
+
+# Install system dependencies with cache
+RUN --mount=type=cache,target=/var/cache/apt \
+    --mount=type=cache,target=/var/lib/apt \
+    apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# Stage 5: Python Dependencies (Cached)
+# ============================================================================
+FROM python-ml-base AS python-deps
+WORKDIR /app
+
+# Copy requirements first for cache efficiency
+COPY requirements_fixed.txt ./
+
+# Install Python packages with cache mounting
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --no-cache-dir --compile --optimize=2 \
+    -r requirements_fixed.txt
+
+# ============================================================================
+# Stage 6: ML Model Preparation (Smart Caching)
+# ============================================================================
+FROM python-deps AS ml-models
+WORKDIR /app
+
+# Copy trained models with cache awareness
+COPY trained_models/ ./trained_models/
+COPY src/ ./src/
+
+# Pre-load and validate models for faster runtime
+RUN python3 -c "
+import os
+import tensorflow as tf
+print('🔍 Validating ML models...')
+models_dir = './trained_models'
+if os.path.exists(models_dir):
+    for model_type in ['defense', 'placement', 'resource', 'qlearning']:
+        model_path = os.path.join(models_dir, model_type)
+        if os.path.exists(model_path):
+            try:
+                model = tf.keras.models.load_model(model_path)
+                print(f'✅ {model_type} model validated')
+            except Exception as e:
+                print(f'⚠️ {model_type} model issue: {e}')
+else:
+    print('📝 No trained models found - will create at runtime')
+print('🚀 ML validation complete')
+"
+
+# ============================================================================
+# Stage 7: Production Frontend (Ultra-Optimized)
+# ============================================================================
+FROM node:18-alpine AS frontend-production
+WORKDIR /app
+
+# Copy optimized node_modules from cache stage
+COPY --from=node-deps /app/node_modules ./node_modules
+COPY --from=frontend-build /app .
+
+# Create optimized Vite cache
+RUN mkdir -p node_modules/.vite && \
+    chown -R node:node /app
+
+USER node
+
+# Optimized startup command
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173", "--force"]
+
+# ============================================================================
+# Stage 8: Production ML Server (High Performance)
+# ============================================================================
+FROM ml-models AS ml-production
+WORKDIR /app
+
+# Copy optimized application files
+COPY enhanced_websocket_server.py ./server.py
+COPY complete_websocket_server.py ./fallback_server.py
+
+# Create non-root user with proper permissions
+RUN useradd --create-home --shell /bin/bash --uid 1000 ml-user && \
+    chown -R ml-user:ml-user /app && \
+    # Pre-compile Python files for faster startup
+    python3 -m compileall . && \
+    # Create performance directories
+    mkdir -p /app/cache /app/logs && \
+    chown -R ml-user:ml-user /app/cache /app/logs
+
+USER ml-user
+
+# Performance environment variables
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app \
+    TF_CPP_MIN_LOG_LEVEL=1 \
+    TF_ENABLE_ONEDNN_OPTS=1 \
+    OMP_NUM_THREADS=4 \
+    TF_NUM_INTEROP_THREADS=2 \
+    TF_NUM_INTRAOP_THREADS=4
+
+# Health check optimized for ML workloads
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD python3 -c "import websockets, tensorflow as tf; print(f'TF: {tf.__version__}'); exit(0)" || exit 1
+
+EXPOSE 8765 8000
+
+# Smart startup with performance monitoring
+CMD ["python3", "server.py"]
+
+# ============================================================================
+# Stage 9: Development Mode (Fast Iteration)
+# ============================================================================
+FROM frontend-production AS development
+USER root
+
+# Install development tools
+RUN apk add --no-cache \
+    bash \
+    htop \
+    procps
+
+# Development volumes and hot reload optimization
+VOLUME ["/app/src", "/app/node_modules/.vite"]
+
+USER node
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--clearScreen", "false"]

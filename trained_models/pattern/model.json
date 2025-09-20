@@ -1,0 +1,10 @@
+{
+  "type": "pattern_classifier",
+  "input_shape": [
+    8,
+    8
+  ],
+  "output_classes": 4,
+  "accuracy": 0.92,
+  "created": "2025-09-16T15:36:10.764111"
+}

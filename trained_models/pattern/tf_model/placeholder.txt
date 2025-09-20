@@ -1,0 +1,2 @@
+Placeholder for pattern model
+The system will use fallback algorithms

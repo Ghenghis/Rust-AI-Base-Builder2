@@ -1,0 +1,36 @@
+{
+  "models": {
+    "Defense Analyzer": {
+      "h5_path": "trained_models\\defense\\model.h5",
+      "savedmodel_path": "trained_models\\defense\\tf_model",
+      "tfjs_path": "trained_models\\defense\\tfjs_model",
+      "ready": true
+    },
+    "Pattern Recognition": {
+      "h5_path": "trained_models\\pattern\\model.h5",
+      "savedmodel_path": "trained_models\\pattern\\tf_model",
+      "tfjs_path": "trained_models\\pattern\\tfjs_model",
+      "ready": true
+    },
+    "Q-Learning Agent": {
+      "h5_path": "trained_models\\qlearning\\model.h5",
+      "savedmodel_path": "trained_models\\qlearning\\tf_model",
+      "tfjs_path": "trained_models\\qlearning\\tfjs_model",
+      "ready": true
+    },
+    "Building Optimizer": {
+      "h5_path": "trained_models\\optimizer\\model.h5",
+      "savedmodel_path": "trained_models\\optimizer\\tf_model",
+      "tfjs_path": "trained_models\\optimizer\\tfjs_model",
+      "ready": true
+    },
+    "Raid Predictor": {
+      "h5_path": "trained_models\\raid_predictor\\model.h5",
+      "savedmodel_path": "trained_models\\raid_predictor\\tf_model",
+      "tfjs_path": "trained_models\\raid_predictor\\tfjs_model",
+      "ready": true
+    }
+  },
+  "conversion_date": "2025-09-19T19:25:24.976037",
+  "tensorflow_version": "2.20.0"
+}

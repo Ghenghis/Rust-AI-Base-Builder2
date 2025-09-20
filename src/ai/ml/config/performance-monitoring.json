@@ -1,0 +1,18 @@
+{
+  "enableProfiling": true,
+  "profileHotPaths": [
+    "MLIntegrationV2.processState",
+    "QLearningAgentV3.selectAction",
+    "QLearningAgentV3.updateQValue",
+    "BasePatternRecognizer.analyzeBase",
+    "DefenseScorer.scoreBaseDefense"
+  ],
+  "performanceThresholds": {
+    "processState": 100,
+    "selectAction": 50,
+    "updateQValue": 25,
+    "analyzeBase": 75,
+    "scoreBaseDefense": 60
+  },
+  "reportingInterval": 300000
+}

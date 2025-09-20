@@ -1,0 +1,19 @@
+{
+  "format": "layers-model",
+  "modelTopology": {
+    "class_name": "Sequential",
+    "config": {
+      "version": "1.0.0",
+      "input_shape": [
+        8,
+        8
+      ],
+      "output_shape": [
+        16
+      ],
+      "trained": false,
+      "placeholder": true
+    }
+  },
+  "weightsManifest": []
+}

@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rust-base-builder-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./Bases:/app/Bases
+      - ./RUST-Plugins:/app/RUST-Plugins
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - PYTHON_ENV=production
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    networks:
+      - rust-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: rust-base-builder-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - rust-network
+    environment:
+      - NODE_ENV=production
+      - REACT_APP_API_URL=http://backend:8000
+
+  nginx:
+    image: nginx:alpine
+    container_name: rust-base-builder-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./public:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
+    networks:
+      - rust-network
+
+networks:
+  rust-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+
+volumes:
+  rust-data:
+    driver: local

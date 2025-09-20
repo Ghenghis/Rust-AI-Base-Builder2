@@ -1,0 +1,7 @@
+{
+  "type": "q_network",
+  "state_size": 5,
+  "action_size": 4,
+  "episodes_trained": 1000,
+  "created": "2025-09-16T15:36:10.764715"
+}

@@ -1,0 +1,85 @@
+{
+  "auto_builders": {
+    "name": "Auto Builders",
+    "description": "Pattern learned from 1 plugins",
+    "components": [],
+    "sequence": [],
+    "optimization_level": 9,
+    "raid_resistance": 0,
+    "resource_efficiency": 0.0,
+    "plugin_source": "1 plugins"
+  },
+  "raid_bases": {
+    "name": "Raid Bases",
+    "description": "Pattern learned from 1 plugins",
+    "components": [],
+    "sequence": [],
+    "optimization_level": 10,
+    "raid_resistance": 0,
+    "resource_efficiency": 0.0,
+    "plugin_source": "1 plugins"
+  },
+  "optimization_tools": {
+    "name": "Optimization Tools",
+    "description": "Pattern learned from 12 plugins",
+    "components": [
+      "BuildingBlocks",
+      "Construction",
+      "BuildingBlock buildingBlock",
+      "wallpaperID",
+      "foundations",
+      "Wallpaper",
+      "DoorManipulator",
+      "wallpaperHealth",
+      "wallpaperHealth2",
+      "constructionGrade",
+      "ConstructableEntity",
+      "walls",
+      "Door door",
+      "doors",
+      "BuildingBlock block",
+      "wallpaperID2",
+      "door in",
+      "Doors",
+      "doorway",
+      "construction",
+      "BuildingBlock or",
+      "trap",
+      "hidden",
+      "turret"
+    ],
+    "sequence": [
+      "foundations",
+      "wallpaperID",
+      "doorway",
+      "DoorManipulator"
+    ],
+    "optimization_level": 8,
+    "raid_resistance": 3,
+    "resource_efficiency": 0.6,
+    "plugin_source": "12 plugins"
+  },
+  "security_systems": {
+    "name": "Security Systems",
+    "description": "Pattern learned from 5 plugins",
+    "components": [
+      "Construction",
+      "ConstructableEntity",
+      "walls",
+      "Door door",
+      "doors",
+      "BuildingBlock block",
+      "trap",
+      "turret",
+      "hidden"
+    ],
+    "sequence": [
+      "walls",
+      "Door door"
+    ],
+    "optimization_level": 9,
+    "raid_resistance": 3,
+    "resource_efficiency": 0.2,
+    "plugin_source": "5 plugins"
+  }
+}

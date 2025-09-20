@@ -1,0 +1,7 @@
+{
+  "maxExperienceBuffer": 5000,
+  "batchProcessingSize": 16,
+  "historyCleanupInterval": 30000,
+  "memoryPressureThreshold": 0.8,
+  "garbageCollectionInterval": 60000
+}

@@ -1,0 +1,63 @@
+# Python cache and temp files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+docs/
+
+# Test files (not needed in production)
+tests/
+.pytest_cache/
+.coverage
+.tox/
+
+# Node.js (not needed in Python container)
+node_modules/
+npm-debug.log
+package*.json
+
+# Large model files that should be mounted as volumes
+trained_models/
+*.h5
+*.pkl
+*.joblib

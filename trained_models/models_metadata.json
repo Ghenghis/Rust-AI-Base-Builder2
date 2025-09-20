@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "models": {
+    "defense": {
+      "model_type": "defense",
+      "version": "1.0.0",
+      "status": "placeholder",
+      "created": "C:\\Users\\Admin\\Downloads\\Rust\\Rust-Base-Builder",
+      "description": "Placeholder defense model - using fallback algorithms"
+    },
+    "pattern": {
+      "model_type": "pattern",
+      "version": "1.0.0",
+      "status": "placeholder",
+      "created": "C:\\Users\\Admin\\Downloads\\Rust\\Rust-Base-Builder",
+      "description": "Placeholder pattern model - using fallback algorithms"
+    },
+    "qlearning": {
+      "model_type": "qlearning",
+      "version": "1.0.0",
+      "status": "placeholder",
+      "created": "C:\\Users\\Admin\\Downloads\\Rust\\Rust-Base-Builder",
+      "description": "Placeholder qlearning model - using fallback algorithms"
+    }
+  }
+}

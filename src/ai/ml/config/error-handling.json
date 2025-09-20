@@ -1,0 +1,22 @@
+{
+  "enableCircuitBreaker": true,
+  "circuitBreakerThreshold": 5,
+  "circuitBreakerTimeout": 30000,
+  "retryStrategies": {
+    "mlProcessing": {
+      "maxRetries": 3,
+      "backoffMultiplier": 2,
+      "initialDelay": 1000
+    },
+    "patternMatching": {
+      "maxRetries": 2,
+      "backoffMultiplier": 1.5,
+      "initialDelay": 500
+    }
+  },
+  "fallbackStrategies": {
+    "mlFailure": "useLastKnownGood",
+    "patternFailure": "useBasicHeuristics",
+    "defenseFailure": "useStaticScoring"
+  }
+}

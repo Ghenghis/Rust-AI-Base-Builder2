@@ -1,0 +1,113 @@
+name: ML Component Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'src/ai/ml/**'
+      - 'src/ai/ml/__tests__/**'
+      - '.github/workflows/ml-tests.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'src/ai/ml/**'
+      - 'src/ai/ml/__tests__/**'
+
+jobs:
+  ml-tests:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Run ML component tests
+      run: |
+        cd src/ai/ml/__tests__
+        npm install jest jest-junit
+        npx jest --config=jest.config.js --coverage --coverageReporters=json-summary,lcov,text --testResultsProcessor=jest-junit
+      env:
+        CI: true
+        
+    - name: Check coverage thresholds
+      run: |
+        node -e "
+        const fs = require('fs');
+        const coverage = JSON.parse(fs.readFileSync('src/ai/ml/__tests__/coverage/coverage-summary.json'));
+        const thresholds = { statements: 90, branches: 85, functions: 90, lines: 90 };
+        let failed = false;
+        
+        Object.entries(thresholds).forEach(([key, threshold]) => {
+          const actual = coverage.total[key].pct;
+          if (actual < threshold) {
+            console.error(\`❌ \${key} coverage \${actual}% below threshold \${threshold}%\`);
+            failed = true;
+          } else {
+            console.log(\`✅ \${key} coverage \${actual}% meets threshold \${threshold}%\`);
+          }
+        });
+        
+        if (failed) process.exit(1);
+        console.log('🎉 All coverage thresholds met!');
+        "
+        
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: src/ai/ml/__tests__/coverage/lcov.info
+        flags: ml-components
+        name: ML Components Coverage
+        
+    - name: Upload test results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: ml-test-results-${{ matrix.node-version }}
+        path: |
+          src/ai/ml/__tests__/junit.xml
+          src/ai/ml/__tests__/coverage/
+          
+    - name: Comment PR with coverage
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const fs = require('fs');
+          try {
+            const coverage = JSON.parse(fs.readFileSync('src/ai/ml/__tests__/coverage/coverage-summary.json'));
+            const { statements, branches, functions, lines } = coverage.total;
+            
+            const comment = `## 📊 ML Components Test Coverage
+            
+            | Metric | Coverage | Threshold | Status |
+            |--------|----------|-----------|--------|
+            | Statements | ${statements.pct}% | 90% | ${statements.pct >= 90 ? '✅' : '❌'} |
+            | Branches | ${branches.pct}% | 85% | ${branches.pct >= 85 ? '✅' : '❌'} |
+            | Functions | ${functions.pct}% | 90% | ${functions.pct >= 90 ? '✅' : '❌'} |
+            | Lines | ${lines.pct}% | 90% | ${lines.pct >= 90 ? '✅' : '❌'} |
+            
+            **Overall Coverage:** ${Math.round((statements.pct + branches.pct + functions.pct + lines.pct) / 4)}%
+            `;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+          } catch (error) {
+            console.log('Could not read coverage file:', error.message);
+          }

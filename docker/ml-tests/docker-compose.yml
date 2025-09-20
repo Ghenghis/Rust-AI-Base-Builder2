@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  ml-tests:
+    build:
+      context: ../../
+      dockerfile: docker/ml-tests/Dockerfile
+    container_name: rust-ml-tests
+    volumes:
+      - ../../src/ai/ml:/app/src/ai/ml
+      - ./test-reports:/app/test-reports
+    environment:
+      - NODE_ENV=test
+      - CI=true
+      - JEST_JUNIT_OUTPUT_DIR=/app/test-reports
+      - JEST_JUNIT_OUTPUT_NAME=junit.xml
+    networks:
+      - ml-test-network
+    healthcheck:
+      test: ["CMD", "node", "healthcheck.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    mem_limit: 512m
+    cpus: 1.0
+
+networks:
+  ml-test-network:
+    driver: bridge

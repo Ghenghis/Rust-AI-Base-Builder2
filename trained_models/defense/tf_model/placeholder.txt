@@ -1,0 +1,2 @@
+Placeholder for defense model
+The system will use fallback algorithms

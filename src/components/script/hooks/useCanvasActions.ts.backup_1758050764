@@ -1,0 +1,106 @@
+import { useDispatch } from 'react-redux';
+import * as THREE from 'three';
+import { useCallback } from 'react';
+import { 
+  set_canvas_models_array,
+  set_object_selected,
+  set_selected_model_id,
+  set_delete_object_mode,
+  set_cursor_type
+} from '../../../Store';
+
+interface UseCanvasActionsProps {
+  models: any[];
+  setModels: React.Dispatch<React.SetStateAction<any[]>>;
+  modelsData: any;
+  setModelsData: React.Dispatch<React.SetStateAction<any>>;
+  generatedId: string;
+  setGeneratedId: (id: string) => void;
+  playSound: (sound: string) => void;
+}
+
+export const useCanvasActions = ({
+  models,
+  setModels,
+  modelsData,
+  setModelsData,
+  generatedId,
+  setGeneratedId,
+  playSound
+}: UseCanvasActionsProps) => {
+  const dispatch = useDispatch();
+
+  const addModel = useCallback((modelComponent: React.FC, id: string, rotation: THREE.Euler) => {
+    setModels(prevModels => [...prevModels, { id, component: modelComponent, rotation }]);
+  }, [setModels]);
+
+  const removeSelectedModel = useCallback((id: string) => {
+    setModels(prevModels => prevModels.filter((model: any) => model.id !== id));
+    dispatch(set_cursor_type("default"));
+  }, [setModels, dispatch]);
+
+  const removeAllModels = () => {
+    setModels([]);
+    dispatch(set_cursor_type("default"));
+  };
+
+  const removeModelsDataObjectInfo = useCallback((id: string) => {
+    const updatedModelsData = { ...modelsData };
+    delete updatedModelsData[id];
+    setModelsData(updatedModelsData);
+  }, [modelsData, setModelsData]);
+
+  const randomIdGenerator = useCallback(() => {
+    const newId = generatedId || Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    setGeneratedId(newId);
+    return newId;
+  }, [generatedId, setGeneratedId]);
+
+  const clearSelection = useCallback(() => {
+    dispatch(set_object_selected(false));
+    dispatch(set_selected_model_id("empty"));
+    dispatch(set_delete_object_mode("none"));
+  }, [dispatch]);
+
+  const playModelSound = useCallback((soundName: string) => {
+    playSound(soundName);
+  }, [playSound]);
+
+  const generateRandomId = (): string => {
+    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let randomId = "";
+    for (let i = 0; i < 10; i++) {
+      const randomIndex = Math.floor(Math.random() * characters.length);
+      randomId += characters[randomIndex];
+    }
+    return randomId;
+  };
+
+  const storeCanvasModelsNames = useCallback((modelsList: any[]) => {
+    return modelsList.map((model) => model.component.displayName);
+  }, []);
+
+  const clearModelSelection = (): void => {
+    dispatch(set_selected_model_id("empty"));
+    dispatch(set_object_selected(false));
+    dispatch(set_cursor_type("default"));
+  };
+
+  const deleteAllObjects = () => {
+    dispatch(set_delete_object_mode("delete_all_object"));
+  };
+
+  return {
+    addModel,
+    removeSelectedModel,
+    removeAllModels,
+    removeModelsDataObjectInfo,
+    randomIdGenerator,
+    clearSelection,
+    playModelSound,
+    storeCanvasModelsNames,
+    clearModelSelection,
+    deleteAllObjects,
+    generateRandomId,
+  };
+};

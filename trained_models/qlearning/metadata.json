@@ -1,0 +1,7 @@
+{
+  "model_type": "qlearning",
+  "version": "1.0.0",
+  "status": "placeholder",
+  "created": "C:\\Users\\Admin\\Downloads\\Rust\\Rust-Base-Builder",
+  "description": "Placeholder qlearning model - using fallback algorithms"
+}

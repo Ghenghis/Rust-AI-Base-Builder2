@@ -1,0 +1,65 @@
+# Production-optimized Frontend Dockerfile
+# Multi-stage build for minimal image size and maximum performance
+
+# Stage 1: Base with pnpm for faster installs
+FROM node:20-alpine AS base
+RUN corepack enable && corepack prepare pnpm@latest --activate
+WORKDIR /app
+
+# Stage 2: Dependencies with intelligent caching
+FROM base AS deps
+COPY package.json pnpm-lock.yaml* package-lock.json* yarn.lock* ./
+RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
+    if [ -f pnpm-lock.yaml ]; then pnpm fetch --frozen-lockfile; \
+    elif [ -f package-lock.json ]; then npm ci; \
+    elif [ -f yarn.lock ]; then yarn --frozen-lockfile; \
+    else echo "No lockfile found" && npm install; fi
+
+# Stage 3: Builder with optimizations
+FROM base AS builder
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+
+# Build arguments for optimization
+ARG NODE_ENV=production
+ARG VITE_BUILD_COMPRESS=true
+ARG VITE_BUILD_SOURCEMAP=false
+
+# Build with caching and optimizations
+RUN --mount=type=cache,target=/app/node_modules/.vite \
+    --mount=type=cache,target=/app/.vite \
+    npm run build && \
+    npm prune --production
+
+# Stage 4: Production runtime
+FROM nginx:alpine AS runtime
+
+# Install Node.js for SSR/API support
+RUN apk add --no-cache nodejs npm supervisor
+
+# Copy built assets
+COPY --from=builder /app/dist /usr/share/nginx/html
+COPY --from=builder /app/node_modules /app/node_modules
+COPY --from=builder /app/package.json /app/package.json
+
+# Copy configurations
+COPY docker/nginx/nginx.frontend.conf /etc/nginx/nginx.conf
+COPY docker/frontend/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+
+# Create health check endpoint
+RUN echo '{"status":"healthy"}' > /usr/share/nginx/html/health.json
+
+# Security: Run as non-root
+RUN adduser -D -g appuser appuser && \
+    chown -R appuser:appuser /usr/share/nginx/html && \
+    chown -R appuser:appuser /app
+
+USER appuser
+
+EXPOSE 3000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:3000/health.json || exit 1
+
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

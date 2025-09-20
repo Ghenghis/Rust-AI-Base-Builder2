@@ -1,0 +1,29 @@
+{
+  "patterns": {
+    "2x2": {
+      "frequency": 0,
+      "effectiveness": 0.6
+    },
+    "3x3": {
+      "frequency": 0,
+      "effectiveness": 0.7
+    },
+    "honeycomb": {
+      "frequency": 0,
+      "effectiveness": 0.9
+    },
+    "tower": {
+      "frequency": 0,
+      "effectiveness": 0.75
+    },
+    "compound": {
+      "frequency": 0,
+      "effectiveness": 0.85
+    }
+  },
+  "learned_techniques": [],
+  "optimization_rules": [],
+  "total_bases_analyzed": 0,
+  "average_defense_score": 0,
+  "best_practices": []
+}

@@ -1,0 +1,14 @@
+{
+  "enableAutoCleanup": true,
+  "cleanupIntervals": {
+    "experienceBuffer": 120000,
+    "analysisCache": 300000,
+    "historyBuffer": 600000,
+    "tempFiles": 1800000
+  },
+  "resourceLimits": {
+    "maxMemoryUsage": "512MB",
+    "maxCacheSize": "128MB",
+    "maxHistoryEntries": 1000
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "enableCaching": true,
+  "cacheStrategies": {
+    "patternAnalysis": {
+      "maxSize": 1000,
+      "ttl": 300000,
+      "strategy": "LRU"
+    },
+    "defenseScoring": {
+      "maxSize": 500,
+      "ttl": 180000,
+      "strategy": "LRU"
+    },
+    "stateFeatures": {
+      "maxSize": 2000,
+      "ttl": 600000,
+      "strategy": "LFU"
+    }
+  },
+  "cacheHitRateTarget": 0.75
+}

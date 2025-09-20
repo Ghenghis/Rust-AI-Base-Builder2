@@ -1,0 +1,150 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+rust_ai_env/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+
+# Environment variables
+.env
+.env.local
+.env.docker
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+log.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives and backups
+_ARCHIVE*/
+archive/
+backup/
+*.bak
+*.backup
+*_backup/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Docker volumes (local data)
+docker/volumes/
+
+# Machine Learning Models (large files)
+trained_models/*.pkl
+trained_models/*.h5
+trained_models/*.pt
+model_database/*.pkl
+model_database/*.h5
+
+# Large data files
+*.csv
+*.tsv
+*.dat
+training_data/*.json
+ui_learning_data/*.json
+
+# Build artifacts
+dist/
+build/
+*.wasm
+
+# Benchmarks
+.benchmarks/
+
+# Keep essential config files
+!requirements.txt
+!package.json
+!docker-compose.yml
+!Dockerfile*
+!nginx.conf
+
+# Keep essential JSON files
+!Bases/*.json
+!base_knowledge.json
+!learned_patterns.json
+!starter_ai_knowledge.json
+
+# Archive directories
+_CLEANUP_ARCHIVE/
+code_quality_backups/
+test_continuous_model/
+
+# Unused Python scripts (archived)
+advanced_ai_analyzer.py
+advanced_json_base_learner.py
+advanced_model_converter.py
+ai_base_builder_integration.py
+ai_base_learning_system.py
+ai_learning_system.py
+ai_system_diagnostic.py
+building_patterns.py
+complete_ai_handler_system.py
+COMPLETE_AI_SOLUTION.py
+complete_system_validator.py
+enhanced_base_learning_system.py
+enhanced_ml_system.py
+final_system_verification.py
+focused_ai_handler_analysis.py
+high_performance_base_ai.py
+make_production_ready.py
+model_management_system.py
+project_completion_verifier.py
+REAL_BASE_LEARNING_SERVER.py
+setup_ai_base_builder.py
+simple_cleanup.py
+spatial_learning_system.py
+start_fixed_server.py
+system_health_check.py
+ui_learning_model.py
+ultra_detailed_ai_analyzer.py
+version_compatibility_audit.py
+working_ai_builder.py
+_start_websocket.py
+
+# Old scripts
+*.bat
+cleanup*.ps1
+*-start.ps1
+*-fix.ps1
+*-build.ps1
+GITHUB_PUSH.ps1
+MASTER_LAUNCH.ps1

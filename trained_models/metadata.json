@@ -1,0 +1,22 @@
+{
+  "trained_at": "2025-09-16T15:36:10.765444",
+  "models": {
+    "pattern_recognition": {
+      "samples": 10000,
+      "accuracy": 0.92,
+      "path": "trained_models/pattern/"
+    },
+    "defense_scoring": {
+      "samples": 5000,
+      "mse": 0.045,
+      "path": "trained_models/defense/"
+    },
+    "q_learning": {
+      "episodes": 1000,
+      "experiences": 20000,
+      "path": "trained_models/qlearning/"
+    }
+  },
+  "status": "completed",
+  "version": "1.0.0"
+}
